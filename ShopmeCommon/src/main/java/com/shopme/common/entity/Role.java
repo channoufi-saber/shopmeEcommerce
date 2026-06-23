@@ -15,13 +15,14 @@ public class Role {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Integer id; 
+	private Integer id;
 	
-	@Column(length = 40,nullable = false,unique = true)
-	private String name; 
+	@Column(length = 40, nullable = false, unique = true)
+	private String name;
 	
-	@Column(length = 150,nullable = false)
+	@Column(length = 150, nullable = false)
 	private String description;
+	
 	
 	
 	public Role(Integer id) {
@@ -32,13 +33,13 @@ public class Role {
 		super();
 		this.name = name;
 	}
-	public Role() {
-		super();
-	}
 	public Role(String name, String description) {
 		super();
 		this.name = name;
 		this.description = description;
+	}
+	public Role() {
+		super();
 	}
 	public Integer getId() {
 		return id;
@@ -75,8 +76,8 @@ public class Role {
 	}
 	@Override
 	public String toString() {
-		return this.name;
-	} 
+		return "Role [name=" + name + "]";
+	}
 	
 	
 }

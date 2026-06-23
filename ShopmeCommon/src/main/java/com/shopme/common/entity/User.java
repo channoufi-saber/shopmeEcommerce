@@ -1,12 +1,10 @@
 package com.shopme.common.entity;
 
-import java.beans.Transient;
 import java.util.HashSet;
 import java.util.Set;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -23,32 +21,25 @@ public class User {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
 	
-	@Column(length = 128,nullable = false, unique = true)
+	@Column(length = 128,nullable = false,unique = true)
 	private String email;
 	
 	@Column(length = 64,nullable = false)
 	private String password;
 	
-	@Column(name = "first_name",length = 45, nullable = false)
+	@Column(name = "first_name",length = 45,nullable = false)
 	private String firstName;
 	
-	@Column(name = "last_name",length = 45, nullable = false)
+	@Column(name = "last_name",length = 45,nullable = false)
 	private String lastName;
 	
 	@Column(length = 64)
 	private String photos;
-	
 	private boolean enabled;
-	
-	@ManyToMany(fetch = FetchType.EAGER)
+
+	@ManyToMany
 	@JoinTable(name = "users_roles",joinColumns = @JoinColumn(name="user_id"),inverseJoinColumns = @JoinColumn(name="role_id"))
 	private Set<Role> roles=new HashSet<>();
-
-	
-	public User() {
-		super();
-		// TODO Auto-generated constructor stub
-	}
 	
 	
 
@@ -60,7 +51,10 @@ public class User {
 		this.lastName = lastName;
 	}
 
-
+	public User() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
 
 	public Integer getId() {
 		return id;
@@ -90,13 +84,12 @@ public class User {
 		return firstName;
 	}
 
-	
-	public String getLastName() {
-		return lastName;
-	}
-
 	public void setFirstName(String firstName) {
 		this.firstName = firstName;
+	}
+
+	public String getLastName() {
+		return lastName;
 	}
 
 	public void setLastName(String lastName) {
@@ -126,39 +119,16 @@ public class User {
 	public void setRoles(Set<Role> roles) {
 		this.roles = roles;
 	}
-
+	
 	public void addRole(Role role) {
 		this.roles.add(role);
 	}
-
-
 
 	@Override
 	public String toString() {
 		return "User [id=" + id + ", email=" + email + ", firstName=" + firstName + ", lastName=" + lastName
 				+ ", roles=" + roles + "]";
 	}
-	
-	@Transient
-	public String getPhotosImagePath() {
-		if(id == null || photos == null) return "/images/default-user.png";
-		
-		return "/user-photos/"+this.id +"/"+this.photos;
-	}
-	
-	@Transient
-	public String getFullName() {
-		return firstName + " "+ lastName;
-	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
 	
 
 }
